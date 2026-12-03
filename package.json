@@ -1,0 +1,37 @@
+{
+  "name": "nomad-expedition",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others -n api,web \"npm run dev --prefix apps/api\" \"npm run dev --prefix apps/web\"",
+    "start": "concurrently --kill-others -n api,web \"npm run start --prefix apps/api\" \"npm run start --prefix apps/web\"",
+    "typecheck": "npm run typecheck --prefix apps/api && npm run typecheck --prefix apps/web",
+    "lint": "npm run lint --prefix apps/api && npm run lint --prefix apps/web",
+    "build": "npm run build --prefix apps/api && npm run build --prefix apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9",
+    "typescript": "~5.9.0",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "@types/node": "^22",
+    "eslint-config-next": "^16",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^3.4",
+    "postcss": "^8",
+    "autoprefixer": "^10",
+    "@types/express": "^5",
+    "@types/cors": "^2",
+    "tsx": "^4"
+  },
+  "dependencies": {
+    "react-dom": "^19",
+    "next": "^16",
+    "react": "^19",
+    "express": "^5",
+    "cors": "^2"
+  }
+}

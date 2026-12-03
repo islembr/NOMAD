@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "esModuleInterop": true,
+    "paths": {
+      "@nomad/contracts": ["../../packages/contracts/src/index.d.ts"]
+    }
+  },
+  "include": ["src"]
+}
