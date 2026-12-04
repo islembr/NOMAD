@@ -10,10 +10,15 @@ const config: NextConfig = {
         {
           source: "/",
           has: [
-            { type: "header", key: "user-agent", value: "[cC][uU][rR][lL]/.*" },
+            { type: "header", key: "user-agent", value: ".*(?:curl|wget|HTTPie|PowerShell|python-requests).*" },
           ],
           destination: origin + "/api/terminal",
         },
+        ...["cockpit", "sante", "alertes", "mission"].map((name) => ({
+          source: "/" + name,
+          has: [{ type: "header" as const, key: "user-agent", value: ".*(?:curl|wget|HTTPie|PowerShell|python-requests).*" }],
+          destination: origin + "/api/terminal/" + name,
+        })),
         { source: "/api/:path*", destination: origin + "/api/:path*" },
       ],
       afterFiles: [],
@@ -25,10 +30,11 @@ const config: NextConfig = {
       {
         source: "/",
         headers: [
-          { key: "Vary", value: "User-Agent" },
+          { key: "Vary", value: "User-Agent, Accept" },
           { key: "Cache-Control", value: "private, no-store" },
         ],
       },
+      ...["/cockpit", "/sante", "/alertes", "/mission"].map((source) => ({ source, headers: [{ key: "Vary", value: "User-Agent, Accept" }, { key: "Cache-Control", value: "private, no-store" }] })),
     ];
   },
 };

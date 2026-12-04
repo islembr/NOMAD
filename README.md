@@ -68,3 +68,6 @@ The first two requests return plain text and HTML respectively. Stop the event s
 
 ## Sentinel wearable
 The Monitoring page hosts the Ctrl+Alt+Lab digital twin. See [the Sentinel guide](docs/Sentinel.md) for scenario controls and the test command.
+
+## Terminal companion
+`curl -sL http://localhost:3000/` opens the NOMAD terminal homepage; `/cockpit`, `/sante`, `/alertes`, and `/mission` show shared state. See [Terminal.md](docs/Terminal.md) for the threshold command and routing details.

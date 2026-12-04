@@ -42,3 +42,5 @@ The blank line terminates each event. The browser uses relative API paths so pro
 The wearable uses scoped simulation, telemetry and alert routes. See [Sentinel HTTP and event contracts](Sentinel.md#http-interface).
 
 The bodyless `POST /api/simulation/sentinel/threshold` command returns the resulting Twin and immediately emits a telemetry event on the existing Sentinel stream. With a lost radio or missed packets awaiting recovery, it returns 409 and leaves telemetry unchanged. Additive Sentinel fields include packet `forcedHeat` (optional), snapshot `missed` and `limits`, and incident `evidence` and `reaction`. Scenario names and legacy resource envelopes are unchanged.
+
+For terminal clients, the same threshold POST returns `text/plain; charset=utf-8` with risk and incident status. JSON clients retain the Twin response. See [terminal commands](Terminal.md).

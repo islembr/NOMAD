@@ -11,7 +11,7 @@ function sample(): Telemetry {
     elevationM: 842,
   };
 }
-const fixtures: Omit<Resources, "telemetry"> = {
+export const fixtures: Omit<Resources, "telemetry"> = {
   mission: {
     id: "EXP-026",
     name: "Tassili survey",

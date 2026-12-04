@@ -10,7 +10,7 @@
     "typecheck": "npm run typecheck --prefix apps/api && npm run typecheck --prefix apps/web",
     "lint": "npm run lint --prefix apps/api && npm run lint --prefix apps/web",
     "build": "npm run build --prefix apps/api && npm run build --prefix apps/web",
-    "test": "node --import tsx --test apps/api/test/sentinel.test.mjs"
+    "test": "node --import tsx --test apps/api/test/*.test.mjs"
   },
   "devDependencies": {
     "@types/cors": "^2",

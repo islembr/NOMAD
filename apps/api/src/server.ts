@@ -4,6 +4,7 @@ import cors from "cors";
 import express from "express";
 import type { Health } from "@nomad/contracts";
 import { resources } from "./routes/resources.js";
+import { terminalRouter } from "./features/terminal/router.js";
 
 const app = express();
 const origins = (
@@ -15,14 +16,8 @@ app.use(cors({ origin: origins }));
 app.get("/api/health", (_req, res) =>
   res.json({ status: "ok", service: "nomad-api" } satisfies Health),
 );
-app.get("/api/terminal", (_req, res) =>
-  res
-    .type("text/plain")
-    .send(
-      "NOMAD | Expedition console\nTerminal challenge placeholder.\nHealth: /api/health\n",
-    ),
-);
 const sentinel = new Sentinel(Number(process.env.SENTINEL_INTERVAL_MS ?? 1000));
+app.use("/api", terminalRouter(sentinel));
 app.use("/api", sentinelRouter(sentinel));
 app.use("/api", resources);
 app.use((_req, res) => res.status(404).json({ error: "Resource not found" }));
