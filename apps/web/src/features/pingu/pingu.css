@@ -1,0 +1,161 @@
+.pingu-page {
+  position: relative;
+}
+.field-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.field-links > a {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 14px;
+  display: block;
+}
+.field-links > a:hover {
+  border-color: #cb916d;
+}
+.pingu-page .pingu-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 8px;
+  font-size: 0.85rem;
+}
+.pingu-page button {
+  border: 1px solid #59614f;
+  border-radius: 5px;
+  padding: 5px 9px;
+  color: #eceee4;
+  background: #282e27;
+}
+.pingu-page button:focus-visible {
+  outline: 2px solid #ffc38c;
+  outline-offset: 3px;
+}
+.pingu-page .pingu-help {
+  font-size: 0.82rem;
+  color: #bfc8b8;
+  max-width: 78ch;
+}
+.pingu-page #site {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.pingu-page #pingu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 53px;
+  background: url(/pingu/pingu_walk.png) 0 0/308px 53px no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 20;
+}
+.pingu-page .bear {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 61px;
+  height: 64px;
+  background: url(/pingu/bear.png) 0 0/305px 64px no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 18;
+}
+.pingu-page #fish {
+  position: absolute;
+  font-size: 28px;
+  line-height: 36px;
+}
+.pingu-page .ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #aac8d2;
+  border-radius: 50%;
+  background: #fff;
+  z-index: 21;
+}
+.pingu-page .bubble {
+  position: absolute;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #222d22;
+  color: #edf3e5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pingu-page #flood {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: #498b9430;
+  border-top: 2px dashed #83c9cf;
+  max-height: 100%;
+  z-index: 2;
+}
+.pingu-page .melted,
+.pingu-page .gone {
+  outline: 1px dashed #f4bb8a;
+  outline-offset: 2px;
+}
+.pingu-page #msg {
+  display: none;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+}
+.pingu-page .mtitle {
+  font-weight: 650;
+}
+.pingu-page .msub {
+  color: #bac7b6;
+  font-size: 0.85rem;
+}
+.pingu-page .mrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pingu-page .seg {
+  display: flex;
+  gap: 4px;
+}
+.pingu-page .clue {
+  font-size: 0.85rem;
+  max-width: 240px;
+}
+.pingu-page .keys {
+  font-size: 0.85rem;
+}
+.pingu-page #dialog {
+  display: none;
+}
+.pingu-page #touch {
+  display: none;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pingu-page #touch button {
+  touch-action: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .pingu-page #touch {
+    display: flex;
+  }
+}
