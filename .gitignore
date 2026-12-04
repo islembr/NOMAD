@@ -8,3 +8,9 @@ dist/
 next-env.d.ts
 *.log
 .DS_Store
+services/docagent/__pycache__/
+services/docagent/**/__pycache__/
+services/docagent/.venv/
+services/docagent/exports/
+services/docagent/uploads/
+*.pyc

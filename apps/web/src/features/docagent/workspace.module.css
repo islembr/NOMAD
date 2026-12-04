@@ -1,0 +1,27 @@
+.shell { max-width: 1400px; margin: auto; padding: 32px clamp(20px, 4vw, 64px) 60px; display: grid; gap: 16px; }
+.lead { margin-bottom: 8px; }
+.eyebrow { color: var(--orange); letter-spacing: .12em; font: 700 .75rem ui-monospace, monospace; }
+.lead h1 { margin: 4px 0 8px; }
+.lead p, .card p { color: var(--muted); }
+.status { display: inline-block; color: #ffd1aa; border: 1px solid #70533e; border-radius: 4px; padding: 5px 9px; font-size: .8rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 20px; min-width: 0; }
+.card h2 { color: var(--text); margin: 0 0 12px; }
+.card h3 { color: var(--orange); text-transform: capitalize; font-size: .9rem; margin: 10px 0 5px; }
+.card label { display: grid; gap: 6px; color: var(--muted); font-size: .9rem; margin: 12px 0; }
+.card input, .card select, .card textarea { width: 100%; background: #171916; color: var(--text); border: 1px solid #50534b; border-radius: 5px; padding: 9px; }
+.card textarea { min-height: 260px; resize: vertical; line-height: 1.5; }
+.card textarea.small { min-height: 80px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.card button { border: 1px solid #8b603f; background: #3e2c22; color: #ffcfac; border-radius: 5px; padding: 8px 12px; cursor: pointer; }
+.card button:hover { background: #563723; }
+.card button:disabled { opacity: .45; cursor: not-allowed; }
+.context, .results, .chat { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.results pre, .card details pre { color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; font: inherit; font-size: .9rem; }
+.card details { color: var(--muted); margin-top: 12px; }
+.chat { max-height: 280px; overflow: auto; display: grid; gap: 10px; }
+.chat div { border-bottom: 1px solid var(--line); padding-bottom: 8px; white-space: pre-wrap; }
+.notice, .error { border-radius: 5px; padding: 11px 14px; }
+.notice { background: #233429; color: #adf5b6; }
+.error { background: #492a28; color: #ffd0c9; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }

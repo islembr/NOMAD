@@ -1,0 +1,29 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        API_ORIGIN: http://api:4000
+    ports:
+      - "${NOMAD_PUBLIC_PORT:-3000}:3000"
+    depends_on:
+      - api
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      API_PORT: "4000"
+      DOCAGENT_ORIGIN: http://docagent:8000
+      CORS_ORIGINS: ${NOMAD_PUBLIC_ORIGIN:-http://localhost:3000}
+    depends_on:
+      - docagent
+  docagent:
+    build:
+      context: .
+      dockerfile: Dockerfile.docagent
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      DOCAGENT_AI_TIMEOUT_SECONDS: ${DOCAGENT_AI_TIMEOUT_SECONDS:-60}
