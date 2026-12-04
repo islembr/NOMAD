@@ -1,4 +1,6 @@
 # NOMAD API
+
+The additive DocAgent Express routes are documented in [DocAgent.md](DocAgent.md). They proxy to an internal FastAPI service; `GET /api/docagent/report-context` uses live Sentinel data and returns `expedition: null` until the committed Phase 3B mission service is integrated.
 Express owns all endpoints. Use `http://localhost:4000` directly or the frontend origin through its `/api` rewrite. All listed endpoints use GET and return HTTP 200 on success. Unknown paths on the API return HTTP 404 with `{"error":"Resource not found"}`.
 
 ## Endpoints

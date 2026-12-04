@@ -1,9 +1,3 @@
-import { ModulePage } from "../../components/module-page";
-export default function Page() {
-  return (
-    <ModulePage
-      title="Documents"
-      description="Expedition records and the DocAgent workspace."
-    ></ModulePage>
-  );
-}
+import { DocumentWorkspace } from "../../features/docagent/workspace";
+
+export default function Page() { return <DocumentWorkspace />; }

@@ -5,6 +5,7 @@ import express from "express";
 import type { Health } from "@nomad/contracts";
 import { resources } from "./routes/resources.js";
 import { terminalRouter } from "./features/terminal/router.js";
+import { docagentRouter } from "./features/docagent/router.js";
 
 const app = express();
 const origins = (
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) =>
 const sentinel = new Sentinel(Number(process.env.SENTINEL_INTERVAL_MS ?? 1000));
 app.use("/api", terminalRouter(sentinel));
 app.use("/api", sentinelRouter(sentinel));
+app.use("/api", docagentRouter(sentinel));
 app.use("/api", resources);
 app.use((_req, res) => res.status(404).json({ error: "Resource not found" }));
 const port = Number(process.env.API_PORT ?? 4000);
