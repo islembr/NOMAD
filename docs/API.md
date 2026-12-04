@@ -44,3 +44,8 @@ The wearable uses scoped simulation, telemetry and alert routes. See [Sentinel H
 The bodyless `POST /api/simulation/sentinel/threshold` command returns the resulting Twin and immediately emits a telemetry event on the existing Sentinel stream. With a lost radio or missed packets awaiting recovery, it returns 409 and leaves telemetry unchanged. Additive Sentinel fields include packet `forcedHeat` (optional), snapshot `missed` and `limits`, and incident `evidence` and `reaction`. Scenario names and legacy resource envelopes are unchanged.
 
 For terminal clients, the same threshold POST returns `text/plain; charset=utf-8` with risk and incident status. JSON clients retain the Twin response. See [terminal commands](Terminal.md).
+
+## Expedition management
+`GET /api/expedition` and `/api/expedition/stream` expose a backend-authoritative mission snapshot and SSE updates. Equipment, task, excursion, resource and simulated day operations are documented in [Expedition.md](Expedition.md). Legacy `/api/mission` and `/api/checklist` now read the shared service. Sentinel remains authoritative for wearable telemetry and incidents.
+
+`GET /api/expedition/report-snapshot` returns a versioned, read-only aggregation suitable for future DocAgent report generation. It includes manual verification history and current Sentinel telemetry and incident summaries without a second state store.

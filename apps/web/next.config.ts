@@ -14,7 +14,7 @@ const config: NextConfig = {
           ],
           destination: origin + "/api/terminal",
         },
-        ...["cockpit", "sante", "alertes", "mission"].map((name) => ({
+        ...["cockpit", "sante", "alertes", "mission", "checklist", "carte"].map((name) => ({
           source: "/" + name,
           has: [{ type: "header" as const, key: "user-agent", value: ".*(?:curl|wget|HTTPie|PowerShell|python-requests).*" }],
           destination: origin + "/api/terminal/" + name,
@@ -34,7 +34,7 @@ const config: NextConfig = {
           { key: "Cache-Control", value: "private, no-store" },
         ],
       },
-      ...["/cockpit", "/sante", "/alertes", "/mission"].map((source) => ({ source, headers: [{ key: "Vary", value: "User-Agent, Accept" }, { key: "Cache-Control", value: "private, no-store" }] })),
+      ...["/cockpit", "/sante", "/alertes", "/mission", "/checklist", "/carte"].map((source) => ({ source, headers: [{ key: "Vary", value: "User-Agent, Accept" }, { key: "Cache-Control", value: "private, no-store" }] })),
     ];
   },
 };

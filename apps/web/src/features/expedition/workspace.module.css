@@ -1,0 +1,19 @@
+.stack { display: grid; gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 14px; }
+.hero,.card { background: #232522; border: 1px solid #454039; border-radius: 9px; padding: 20px; }
+.hero { background: linear-gradient(125deg,#332920,#202522); border-color: #80553c; }
+.hero h2 { font-size: clamp(1.7rem,3vw,2.8rem); margin: 8px 0; }
+.hero a,.card a { color: #ffad7e; display: block; margin-top: 10px; }
+.kicker { color: #ffad7e; text-transform: uppercase; letter-spacing: .1em; font-size: .76rem; }
+.card h2,.card h3 { margin: 0 0 10px; }
+.card p,.card li,.card small { color: #c7c8bd; }
+.card ul { padding-left: 20px; max-height: 220px; overflow: auto; }
+.card label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.card input { accent-color: #ff8954; }
+.card button { border: 1px solid #a46745; background: #543623; color: #fff3e8; border-radius: 5px; padding: 7px 10px; cursor: pointer; }
+.card button:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; text-transform: capitalize; }
+.taskGrid { display: grid; gap: 10px; }
+.taskGrid div { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid #454039; padding-top: 10px; }
+.taskGrid span { color: #c7c8bd; margin-left: auto; }
+.error { color: #ffaf91; border: 1px solid #a54a32; padding: 10px; border-radius: 5px; }

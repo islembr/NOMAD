@@ -71,3 +71,6 @@ The Monitoring page hosts the Ctrl+Alt+Lab digital twin. See [the Sentinel guide
 
 ## Terminal companion
 `curl -sL http://localhost:3000/` opens the NOMAD terminal homepage; `/cockpit`, `/sante`, `/alertes`, and `/mission` show shared state. See [Terminal.md](docs/Terminal.md) for the threshold command and routing details.
+
+## Expedition management
+The Cockpit, Expedition and Checklist pages share one in-memory mission service with the terminal. See [Expedition.md](docs/Expedition.md) for the Seul dans le Namib context, demonstration readiness rules and API commands.

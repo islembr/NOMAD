@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Demo, Mission } from "@nomad/contracts";
+import type { Demo, Expedition } from "@nomad/contracts";
 import { readResource } from "../lib/api";
 
 export function MissionSummary() {
-  const [mission, setMission] = useState<Demo<Mission>>();
+  const [mission, setMission] = useState<Demo<Expedition>>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const request = new AbortController();
@@ -30,7 +30,7 @@ export function MissionSummary() {
       </span>
       <h2>{mission.data.name}</h2>
       <p>{mission.data.sector}</p>
-      <p>{mission.data.explorers.length} explorers assigned</p>
+      <p>{mission.data.explorer} · {mission.data.durationDays} days</p>
     </section>
   );
 }

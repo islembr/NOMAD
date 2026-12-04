@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { mountPingu } from "./game";
 import "./pingu.css";
-export function ExpeditionGame({ children }: { children: ReactNode }) {
+export function ExpeditionGame({ children, intro }: { children: ReactNode; intro: ReactNode }) {
   const [visible, setVisible] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -11,7 +11,7 @@ export function ExpeditionGame({ children }: { children: ReactNode }) {
   }, [visible]);
   return (
     <div ref={root} className="pingu-page">
-      <div data-pingu-platform="base">{children}</div>
+      <div data-pingu-platform="base">{intro}</div>
       <div className="field-links" aria-label="Expedition resources">
         <Link data-pingu-platform="ledge" href="/checklist">
           Field checklist
@@ -23,6 +23,7 @@ export function ExpeditionGame({ children }: { children: ReactNode }) {
           Station monitoring
         </Link>
       </div>
+      {children}
       <div className="pingu-tools" aria-label="Pingu controls">
         <button onClick={() => setVisible(!visible)}>
           {visible ? "Hide Pingu" : "Show Pingu"}

@@ -41,11 +41,12 @@ export interface Health {
   service: "nomad-api";
 }
 export interface Resources {
-  mission: Mission;
+  mission: import("./expedition").Expedition;
   telemetry: Telemetry;
   simulation: { status: "idle" };
   alerts: Alert[];
-  checklist: ChecklistItem[];
+  checklist: import("./expedition").Equipment[];
   docagent: Document[];
 }
 export type { Scenario, Severity, Packet, Incident, Twin } from "./sentinel";
+export type { Equipment, EquipmentVerificationEvent, FieldTask, MissionEvent, Expedition, FieldConditions, Readiness, ExpeditionSnapshot, ExpeditionReportSnapshot } from "./expedition";

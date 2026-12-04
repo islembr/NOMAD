@@ -5,6 +5,8 @@ import express from "express";
 import type { Health } from "@nomad/contracts";
 import { resources } from "./routes/resources.js";
 import { terminalRouter } from "./features/terminal/router.js";
+import { ExpeditionService } from "./features/expedition/service.js";
+import { expeditionRouter } from "./features/expedition/router.js";
 
 const app = express();
 const origins = (
@@ -17,8 +19,10 @@ app.get("/api/health", (_req, res) =>
   res.json({ status: "ok", service: "nomad-api" } satisfies Health),
 );
 const sentinel = new Sentinel(Number(process.env.SENTINEL_INTERVAL_MS ?? 1000));
-app.use("/api", terminalRouter(sentinel));
+const expedition = new ExpeditionService();
+app.use("/api", terminalRouter(sentinel, expedition));
 app.use("/api", sentinelRouter(sentinel));
+app.use("/api", expeditionRouter(expedition, sentinel));
 app.use("/api", resources);
 app.use((_req, res) => res.status(404).json({ error: "Resource not found" }));
 const port = Number(process.env.API_PORT ?? 4000);

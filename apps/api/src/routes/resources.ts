@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { Demo, Resources, Telemetry } from "@nomad/contracts";
+import type { Demo, Telemetry } from "@nomad/contracts";
 
 export const resources = Router();
 function sample(): Telemetry {
@@ -11,18 +11,18 @@ function sample(): Telemetry {
     elevationM: 842,
   };
 }
-export const fixtures: Omit<Resources, "telemetry"> = {
+export const fixtures = {
   mission: {
-    id: "EXP-026",
-    name: "Tassili survey",
-    sector: "Tassili n’Ajjer",
+    id: "NAMIB-121",
+    name: "Seul dans le Namib",
+    sector: "Namib Desert, Namibia",
     explorers: [],
   },
   simulation: { status: "idle" },
   alerts: [],
   checklist: [],
   docagent: [],
-};
+} as const;
 for (const [key, data] of Object.entries(fixtures)) {
   resources.get("/" + key, (_req, res) => {
     res.json({

@@ -1,14 +1,14 @@
 import { ExpeditionGame } from "../../features/pingu/expedition-game";
 import { ModulePage } from "../../components/module-page";
-import { MissionSummary } from "../../components/mission-summary";
+import { ExpeditionIntro, ExpeditionPanel } from "../../features/expedition/panels";
 export default function Page() {
   return (
     <ModulePage
       title="Expedition"
-      description="Mission planning and explorer assignments."
+      description="Scientific autonomy and four-day field excursion."
     >
-      <ExpeditionGame>
-        <MissionSummary />
+      <ExpeditionGame intro={<ExpeditionIntro />}>
+        <ExpeditionPanel />
       </ExpeditionGame>
     </ModulePage>
   );
