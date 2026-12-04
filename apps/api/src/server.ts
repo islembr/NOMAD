@@ -1,3 +1,5 @@
+import { Sentinel } from "./features/iot/engine.js";
+import { sentinelRouter } from "./features/iot/router.js";
 import cors from "cors";
 import express from "express";
 import type { Health } from "@nomad/contracts";
@@ -20,7 +22,20 @@ app.get("/api/terminal", (_req, res) =>
       "NOMAD | Expedition console\nTerminal challenge placeholder.\nHealth: /api/health\n",
     ),
 );
+const sentinel = new Sentinel(Number(process.env.SENTINEL_INTERVAL_MS ?? 1000));
+app.use("/api", sentinelRouter(sentinel));
 app.use("/api", resources);
 app.use((_req, res) => res.status(404).json({ error: "Resource not found" }));
 const port = Number(process.env.API_PORT ?? 4000);
-app.listen(port, () => console.log(`NOMAD API listening on port ${port}`));
+const server = app.listen(port, () =>
+  console.log(`NOMAD API listening on port ${port}`),
+);
+
+sentinel.start();
+function shutdown() {
+  sentinel.stop();
+  server.close();
+  server.closeAllConnections();
+}
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);

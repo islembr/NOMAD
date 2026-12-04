@@ -65,3 +65,6 @@ curl -N http://localhost:3000/api/telemetry/stream
 ```
 
 The first two requests return plain text and HTML respectively. Stop the event stream with Ctrl+C.
+
+## Sentinel wearable
+The Monitoring page hosts the Ctrl+Alt+Lab digital twin. See [the Sentinel guide](docs/Sentinel.md) for scenario controls and the test command.

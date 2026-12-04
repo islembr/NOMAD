@@ -1,3 +1,2 @@
-# iot · Express
-
-Reserved for the iot developer. Put server logic here and mount explicit routes in src/server.ts. Coordinate changes to shared resource types in packages/contracts.
+# Sentinel virtual wearable
+The engine owns the device clock and sensor state. Risks tracks incidents, and the router exposes snapshots, scenario controls and SSE. See [the module guide](../../../../../docs/Sentinel.md) for configuration and demonstrations.

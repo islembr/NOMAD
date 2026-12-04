@@ -1,3 +1,2 @@
-# iot · Next.js
-
-Reserved for the iot developer. Put components and hooks here and import them from the relevant App Router page. Coordinate changes to shared resource types in packages/contracts.
+# Sentinel dashboard
+The Monitoring page mounts the dashboard in this folder. See [the module guide](../../../../../docs/Sentinel.md) for the demo script, sensor definitions and event protocol.

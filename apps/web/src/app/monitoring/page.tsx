@@ -1,12 +1,12 @@
-import { ModulePage } from "../../components/module-page";
-import { StationReadings } from "../../components/telemetry";
+import { Dashboard } from "../../features/iot/dashboard";
 export default function Page() {
   return (
-    <ModulePage
-      title="Monitoring"
-      description="Simulated measurements from Station 01."
-    >
-      <StationReadings />
-    </ModulePage>
+    <>
+      <header>
+        <span>Field operations</span>
+        <b>/</b>Monitoring
+      </header>
+      <Dashboard />
+    </>
   );
 }

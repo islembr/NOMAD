@@ -48,3 +48,4 @@ export interface Resources {
   checklist: ChecklistItem[];
   docagent: Document[];
 }
+export type { Scenario, Severity, Packet, Incident, Twin } from "./sentinel";
