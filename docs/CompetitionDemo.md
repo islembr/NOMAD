@@ -23,6 +23,6 @@ Use the same recorded incident and factual report draft. Explain that extraction
 | Le pingouin prend la page ! | Existing native DOM three-stage game | Browser controls and navigation smoke |
 | curl-moi ça | Existing live plain-text terminal and state commands | Production browser/curl content negotiation, width and timing |
 | DocAgent | Adapted extraction, specialized agents, editing, chat, approval and export | Test FastAPI, Express proxy, browser workflow; real Gemini only with rotated key |
-| Casse-site | No completed implementation available | Remove public placeholder during release integration; do not claim completion |
+| Casse-site | No completed implementation available; public placeholder route and navigation removed | Do not claim completion |
 
 This matrix records implementation scope, not competition eligibility. Do not present any gate as passed until it has been executed on the integrated release.

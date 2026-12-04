@@ -11,7 +11,6 @@ const routes = [
   ["monitoring", "Monitoring", "M2 12h5l3-8 4 16 3-8h5"],
   ["checklist", "Checklist", "m3 6 2 2 4-5 M12 6h9 M3 14l2 2 4-5 M12 14h9"],
   ["documents", "Documents", "M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h6"],
-  ["casse-site", "Casse-site", "m8 6-6 6 6 6 m8-12 6 6-6 6 M14 3l-4 18"],
 ];
 export function Navigation() {
   const path = usePathname();
